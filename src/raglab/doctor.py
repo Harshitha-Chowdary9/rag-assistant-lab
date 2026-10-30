@@ -52,7 +52,7 @@ def main() -> None:
     all_ok &= check(
         bool(os.getenv("CHAT_MODEL")),
         "CHAT_MODEL is set",
-        "add CHAT_MODEL=gemini-2.5-flash to .env",
+        "add CHAT_MODEL=gemini-3.8-flash to .env",
     )
 
     if all_ok:

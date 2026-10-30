@@ -23,7 +23,7 @@ evaluation checks that it actually works.
 
 | Piece | Choice | Why |
 | --- | --- | --- |
-| LLM | Google Gemini (`gemini-2.5-flash`) via `langchain-google-genai` | free tier, one API key, no billing setup |
+| LLM | Google Gemini (`gemini-3.8-flash`) via `langchain-google-genai` | free tier, one API key, no billing setup |
 | Framework | LangChain | standard junior-role toolchain for RAG |
 | Embeddings | `all-MiniLM-L6-v2` (sentence-transformers) | local, free, no key; I already used it in message-risk-lab |
 | Vector store | ChromaDB | runs locally, persists to disk, zero infra |
