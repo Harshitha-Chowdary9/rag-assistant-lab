@@ -26,7 +26,7 @@ def main() -> None:
     print("Package checks:")
     for pkg, pip_name in [
         ("langchain", "langchain"),
-        ("langchain_google_genai", "langchain-google-genai"),
+        ("google.genai", "google-genai"),
         ("langchain_huggingface", "langchain-huggingface"),
         ("langchain_chroma", "langchain-chroma"),
         ("sentence_transformers", "sentence-transformers"),
@@ -58,22 +58,20 @@ def main() -> None:
     if all_ok:
         print("Live API check (needs milestone 1 done):")
         try:
-            from .config import load_settings
-            from langchain_google_genai import ChatGoogleGenerativeAI
+            from google import genai
 
+            from .config import load_settings
+
+            # Use the official google-genai SDK directly (plain REST over
+            # httpx): the langchain-google-genai 4.2 wrapper gets its
+            # connection aborted on some Windows setups.
             settings = load_settings()
-            llm = ChatGoogleGenerativeAI(
+            client = genai.Client(api_key=settings["google_api_key"])
+            response = client.models.generate_content(
                 model=settings["chat_model"],
-                google_api_key=settings["google_api_key"],
+                contents="Reply with exactly: setup works",
             )
-            reply = llm.invoke("Reply with exactly: setup works").content
-            # langchain-google-genai >= 3 returns content as a list of blocks
-            # like [{"type": "text", "text": "..."}] instead of a plain string.
-            if isinstance(reply, list):
-                reply = "".join(
-                    part.get("text", "") if isinstance(part, dict) else str(part)
-                    for part in reply
-                )
+            reply = response.text or ""
             check("setup works" in reply.lower(), f"Gemini answered: {reply[:60]!r}")
         except NotImplementedError:
             print("  SKIP config.load_settings() is still a TODO (milestone 1)")

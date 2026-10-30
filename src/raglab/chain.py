@@ -1,7 +1,7 @@
 """Milestone 5 - the RAG chain: retrieve, then answer from the documents.
 
 You learn: how a RAG prompt is built (context + question + rules), why the
-"answer only from the context" rule matters, and what LCEL pipes look like.
+"answer only from the context" rule matters, and how retrieval and generation connect.
 
 You write: wire retriever + prompt + chat model into one function that
 answers questions about your documents and shows its sources.

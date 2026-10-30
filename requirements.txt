@@ -1,5 +1,5 @@
 langchain>=0.3
-langchain-google-genai>=2.0
+google-genai>=1.0
 langchain-huggingface>=0.1
 langchain-chroma>=0.1
 langchain-text-splitters>=0.3

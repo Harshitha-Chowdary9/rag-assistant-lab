@@ -23,8 +23,8 @@ evaluation checks that it actually works.
 
 | Piece | Choice | Why |
 | --- | --- | --- |
-| LLM | Google Gemini (`gemini-3.8-flash`) via `langchain-google-genai` | free tier, one API key, no billing setup |
-| Framework | LangChain | standard junior-role toolchain for RAG |
+| LLM | Google Gemini (`gemini-3.8-flash`) via the official `google-genai` SDK | free tier, one API key, no billing setup |
+| Framework | LangChain (loading, splitting, vector store) + `google-genai` for chat | standard junior-role toolchain for RAG |
 | Embeddings | `all-MiniLM-L6-v2` (sentence-transformers) | local, free, no key; I already used it in message-risk-lab |
 | Vector store | ChromaDB | runs locally, persists to disk, zero infra |
 | Tests/CI | pytest + GitHub Actions | green from day one, before any RAG code exists |
@@ -88,4 +88,7 @@ pytest
 - Uses the Gemini **free tier**: rate limits apply, and Google may use free-tier
   prompts to improve its products - so the sample knowledge base is only my own
   public project notes, nothing private.
+- The chat step uses the `google-genai` SDK directly instead of LangChain's
+  `ChatGoogleGenerativeAI`: version 4.2 of that wrapper aborted connections
+  on Windows in testing, while the SDK underneath works fine.
 - Everything runs locally on CPU; no Docker, no cloud, no paid APIs.
