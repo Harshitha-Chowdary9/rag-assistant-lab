@@ -67,6 +67,13 @@ def main() -> None:
                 google_api_key=settings["google_api_key"],
             )
             reply = llm.invoke("Reply with exactly: setup works").content
+            # langchain-google-genai >= 3 returns content as a list of blocks
+            # like [{"type": "text", "text": "..."}] instead of a plain string.
+            if isinstance(reply, list):
+                reply = "".join(
+                    part.get("text", "") if isinstance(part, dict) else str(part)
+                    for part in reply
+                )
             check("setup works" in reply.lower(), f"Gemini answered: {reply[:60]!r}")
         except NotImplementedError:
             print("  SKIP config.load_settings() is still a TODO (milestone 1)")
