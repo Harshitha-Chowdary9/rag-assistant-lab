@@ -86,8 +86,8 @@ pytest
   milestone by milestone. The smoke tests, doctor script, CI and structure are
   complete and green.
 - Uses the Gemini **free tier**: rate limits apply, and Google may use free-tier
-  prompts to improve its products - so the sample knowledge base is only my own
-  public project notes, nothing private.
+  prompts to improve its products - so the sample knowledge base holds only my
+  own notes about my portfolio projects: no personal, customer or confidential data.
 - The chat step uses the `google-genai` SDK directly instead of LangChain's
   `ChatGoogleGenerativeAI`: version 4.2 of that wrapper aborted connections
   on Windows in testing, while the SDK underneath works fine.
